@@ -46,16 +46,14 @@ h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
 <p class="sub">سجّل كل مرتجع بسببه وشحنه، وشوف إجمالي الخسارة وأكتر سبب وأكتر منتج بيرجع. الأرقام بتتحفظ على جهازك.</p>
 <div class="panel">
   <label class="fld"><span>المنتج</span><input id="s-prod" value="تونيك كتان"></label>
-  <div class="two">
-    <label class="fld"><span>سبب الإرجاع</span>
-      <select id="s-why">
-        <option>مقاس غلط</option><option>عيب في المنتج</option><option>مش زي الوصف</option><option>اتأخر عن الميعاد</option><option>تغيير رأي</option><option>العميل مش موجود</option>
-      </select>
-    </label>
-    <label class="fld"><span>حالة المنتج لما رجع</span>
-      <select id="s-state"><option value="stock">رجع للمخزن</option><option value="lost">اتلف / مش صالح</option></select>
-    </label>
-  </div>
+  <label class="fld"><span>سبب الإرجاع</span>
+    <select id="s-why">
+      <option>مقاس غلط</option><option>عيب في المنتج</option><option>مش زي الوصف</option><option>اتأخر عن الميعاد</option><option>تغيير رأي</option><option>العميل مش موجود</option>
+    </select>
+  </label>
+  <label class="fld"><span>حالة المنتج لما رجع</span>
+    <select id="s-state"><option value="stock">رجع للمخزن</option><option value="lost">اتلف / مش صالح للبيع</option></select>
+  </label>
   <div class="two">
     <label class="fld"><span>قيمة الأوردر</span><input id="s-val" type="text" inputmode="numeric" value="450"></label>
     <label class="fld"><span>شحن الرجوع اللي دفعته</span><input id="s-ship" type="text" inputmode="numeric" value="65"></label>
@@ -93,7 +91,7 @@ function render(){
   document.getElementById('d-loss').textContent=money(total);
   var byWhy={},byProd={};
   rows.forEach(function(r){byWhy[r.why]=(byWhy[r.why]||0)+1;byProd[r.prod]=(byProd[r.prod]||0)+1});
-  function top(o){var k=null,v=-1;Object.keys(o).forEach(function(x){if(o[x]>v){v=o[x];k=x}});return k?v+' ('+v+')':'—'}
+  function top(o){var k=null,v=-1;Object.keys(o).forEach(function(x){if(o[x]>v){v=o[x];k=x}});return k?k+' ('+v+')':'—'}
   document.getElementById('d-why').textContent=rows.length?top(byWhy):'—';
   document.getElementById('d-prod').textContent=rows.length?top(byProd):'—';
   document.getElementById('d-rows').innerHTML=rows.map(function(r,i){
